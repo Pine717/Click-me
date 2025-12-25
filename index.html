@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas from Rupam!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, #af0404, #5a0000);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* Entry Overlay */
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .click-btn {
+            padding: 25px 50px;
+            font-size: 28px;
+            background: #ffcc00;
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 0 20px #ffcc00;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Main Page Content */
+        .main-content {
+            display: none;
+            padding: 20px;
+        }
+
+        .santa-img {
+            width: 90%;
+            max-width: 400px;
+            border: 5px solid #ffcc00;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            margin-top: 20px;
+        }
+
+        .name-display {
+            font-size: 3.5em;
+            color: #ffcc00;
+            text-shadow: 3px 3px 5px #000;
+            margin: 10px 0;
+        }
+
+        .wish-text {
+            font-size: 1.4em;
+            margin: 20px;
+            font-style: italic;
+        }
+
+        /* Snowflakes */
+        .snowflake {
+            position: fixed; top: -10px; z-index: 1000;
+            color: white; user-select: none; pointer-events: none;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to { transform: translateY(105vh); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="jingle_bellwa.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="overlay">
+        <h1 style="color: #ffcc00; margin-bottom: 30px;">🎁 Rupam has sent you a gift!</h1>
+        <button class="click-btn" onclick="openGift()">OPEN GIFT 🎅</button>
+    </div>
+
+    <div class="main-content" id="content">
+        <div class="name-display" id="userName">Rupam</div>
+        <p style="font-size: 1.5em; margin: 0;">Is Wishing You</p>
+        
+        <img src="1000007384.jpg" class="santa-img" alt="Buff Santa">
+
+        <h1 style="font-size: 3em; color: #ffcc00; margin: 20px 0;">MERRY <br> CHRISTMAS</h1>
+        
+        <div class="wish-text">
+            "Jingle bell-wa, jingle bell-wa, jingle bell-wa baajela!" <br><br>
+            May your Christmas be as strong and joyful as this Santa!
+        </div>
+
+        <p style="color: #ffcc00; margin-bottom: 50px;">Created by Rupam</p>
+    </div>
+
+    <script>
+        // 1. Logic to change name via URL (?n=YourName)
+        const urlParams = new URLSearchParams(window.location.search);
+        const visitorName = urlParams.get('n') || "Rupam";
+        document.getElementById('userName').innerText = visitorName;
+
+        function openGift() {
+            // Hide overlay and show content
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('content').style.display = 'block';
+            
+            // Start Music
+            const music = document.getElementById('bgMusic');
+            music.play().catch(e => console.log("Audio play blocked by browser"));
+
+            // Start Snowing
+            startSnow();
+        }
+
+        function startSnow() {
+            setInterval(() => {
+                const snow = document.createElement('div');
+                snow.innerHTML = '❄';
+                snow.classList.add('snowflake');
+                snow.style.left = Math.random() * 100 + 'vw';
+                snow.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                snow.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                snow.style.opacity = Math.random();
+                document.body.appendChild(snow);
+                setTimeout(() => snow.remove(), 5000);
+            }, 150);
+        }
+    </script>
+</body>
+</html>
